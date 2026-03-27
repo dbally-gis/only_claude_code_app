@@ -1,0 +1,47 @@
+# Environment
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Temp outputs (agent work)
+# Note: .tmp/.gitkeep is still tracked so the directory exists on clone.
+# Git ignores directories but tracks files — .gitkeep is an empty file
+# that forces git to keep an otherwise-empty folder.
+.tmp/
+
+# Secrets
+*.pem
+*.key
+token.json
+credentials.json
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Claude Code — keep settings.local.json, ignore session data
+.claude/.claude.json
+.claude/todos/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build / cache
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Node
+node_modules/
+
+# Project-specific (add as needed)
+# *.mp4
+# *.faiss
+# *.stl
