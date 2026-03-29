@@ -13,6 +13,15 @@ install:                        ## Install all dependencies (base + dev)
 run:                            ## Run main entry point
 	python3 src/main.py
 
+app:                            ## Launch STL Trinket Creator Streamlit UI
+	streamlit run src/app.py
+
+generate:                       ## Generate an STL (usage: make generate prompt="a cute mushroom")
+	python3 execution/generate_stl.py "$(prompt)"
+
+loop:                           ## Run one Karpathy loop eval cycle
+	python3 execution/evaluate.py
+
 dry-run:                        ## Dry-run all execution scripts
 	@scripts=$$(ls execution/*.py 2>/dev/null | grep -v '_template.py'); \
 	if [ -z "$$scripts" ]; then \

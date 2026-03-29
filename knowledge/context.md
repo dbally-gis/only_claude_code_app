@@ -7,35 +7,48 @@
 
 ## Project
 
-- **Name**:
-- **Purpose**:
-- **Deploy**:
+- **Name**: STL Trinket Creator
+- **Purpose**: Generate 3D-printable STL trinkets from natural-language descriptions using Claude + trimesh. Includes a Streamlit UI with Three.js 3D preview, Karpathy loop for prompt optimization, and a CLI dispatch interface.
+- **Deploy**: Local (Streamlit). Run `streamlit run src/app.py` or `make app`.
 
 ## Stack Context
 
-- **Language(s)**:
-- **Framework(s)**:
-- **Key dependencies**:
-- **Data sources**:
-- **External services/APIs**:
-- **Environment**:
+- **Language(s)**: Python 3.12+
+- **Framework(s)**: Streamlit (UI), trimesh + manifold3d (geometry), Three.js r128 (in-browser STL preview via st.components.v1.html)
+- **Key dependencies**: anthropic, streamlit, trimesh, manifold3d, numpy
+- **Data sources**: User text descriptions (free-form) + fixed eval fixture in tests/fixtures/trinket_prompt.json
+- **External services/APIs**: Anthropic Claude API (claude-sonnet-4-6 for generation, claude-haiku for eval scoring)
+- **Environment**: ANTHROPIC_API_KEY in .env
 
 ## Conventions
 
-<!-- Naming, file structure, patterns specific to this project -->
+- Generated STLs go to `.tmp/` (gitignored) — never committed
+- Karpathy loop optimization target: `execution/prompts.py` (do not touch `execution/evaluate.py`)
+- Generated Python code uses `result` as the final mesh variable name — hardcoded in the runner
+- trimesh boolean operations require `engine='manifold'` (needs manifold3d pip package)
+- STL dimensions in millimeters throughout
 
 ## Key Decisions
 
-<!-- Architectural or workflow decisions worth remembering -->
-<!-- For full decision history see knowledge/DECISIONS.md -->
+- **trimesh over OpenSCAD**: Chose pure Python (trimesh+manifold3d) over OpenSCAD CLI to avoid external binary dependency. Means LLM generates Python code, not SCAD.
+- **subprocess execution of LLM code**: Generated trimesh code runs in a sandboxed subprocess with 60s timeout. Runner appends the export call — generated code never touches the filesystem.
+- **Three.js r128 CDN (non-module)**: Used r128 (last CommonJS release) for simplicity in `st.components.v1.html()` — avoids ES module complications in iframes.
+- **Haiku for fun-factor scoring**: Separate scorer profile in evaluate.py (deliberately different wording from prompts.py) prevents the loop from gaming the eval.
 
 ## Known Constraints
 
-<!-- Rate limits, file size limits, API quirks, things that have burned you before -->
+- trimesh boolean union fails if meshes have no overlap — generate_stl.py retries with error message
+- manifold3d boolean ops can be slow on high-poly meshes; keep icosphere subdivisions ≤ 4
+- Streamlit re-renders entire page on state change — 3D viewer loses position; this is acceptable
+- Claude code generation may produce non-manifold geometry; fill_holes() is always called but may not fully fix complex topology errors
 
 ## Out of Scope
 
-<!-- What this project explicitly does NOT do — prevents wandering during long runs -->
+- Text-embossed STLs (user explicitly excluded)
+- Multi-part / multi-color prints
+- Supports or rafts generation
+- Slicer integration (Bambu Studio)
+- Cloud deployment / sharing
 
 ## Learning System
 

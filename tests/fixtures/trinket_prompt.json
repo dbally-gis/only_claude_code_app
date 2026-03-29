@@ -1,0 +1,4 @@
+{
+  "prompt": "a cute hedgehog curled into a ball, chunky and whimsical",
+  "notes": "Fixed eval fixture — do not modify. This is the canonical test prompt for the Karpathy loop evaluator. A hedgehog is chosen because: (1) it has a clear recognizable silhouette, (2) it maps naturally to a sphere body + spike details via primitives, (3) it is a fair test of geometric creativity with trimesh."
+}

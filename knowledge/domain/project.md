@@ -1,6 +1,6 @@
 ---
 type: domain
-last_updated: <!-- YYYY-MM-DD -->
+last_updated: 2026-03-27
 ---
 
 # Project Identity
@@ -9,42 +9,55 @@ last_updated: <!-- YYYY-MM-DD -->
 
 | Field | Value |
 |-------|-------|
-| **Name** | <!-- project name --> |
-| **Purpose** | <!-- one sentence: what this does and for whom --> |
-| **Owner** | <!-- who maintains this --> |
-| **Status** | <!-- active / paused / complete --> |
+| **Name** | only_claude_code_app |
+| **Purpose** | An application built exclusively using Claude Code as the AI coding assistant — demonstrating what Claude Code can build end-to-end |
+| **Owner** | Daniel Bally |
+| **Status** | active |
 
 ## Deploy Target
 
 | Field | Value |
 |-------|-------|
-| **Environment** | <!-- local / cloud / hybrid --> |
-| **Platform** | <!-- e.g. AWS Lambda, Streamlit Cloud, Vercel, etc. --> |
-| **URL** | <!-- prod URL if applicable --> |
+| **Environment** | TBD |
+| **Platform** | TBD |
+| **URL** | TBD |
 
 ## Stack
 
 | Layer | Technology |
 |-------|-----------|
-| Language | Python 3.11+ |
-| Framework | <!-- e.g. Streamlit, FastAPI, React + Vite --> |
-| Database | <!-- e.g. SQLite, Postgres, none --> |
-| Storage | <!-- e.g. local files, S3, GCS --> |
+| Language | TBD (Python 3.11+ or TypeScript) |
+| Framework | TBD (Streamlit or React 19 + Vite) |
+| Database | TBD |
+| Storage | TBD |
 
 ## External Dependencies
 
 | Service | Purpose | Auth Method |
 |---------|---------|-------------|
-| <!-- e.g. OpenAI API --> | <!-- what it does --> | <!-- .env key name --> |
+| TBD | TBD | TBD |
 
 ## Data Sources
 
-<!-- Describe input data: format, location, update frequency -->
+TBD — to be defined as the application purpose is scoped.
+
+## Architecture
+
+3-layer architecture:
+- **Layer 1 — Directives** (`directives/`): Markdown SOPs defining goals, inputs, tools, outputs, edge cases
+- **Layer 2 — Orchestration** (LLM): Read directives → call execution scripts → handle errors → update directives with learnings
+- **Layer 3 — Execution** (`execution/`): Deterministic Python scripts with error handling, logging, type hints
+
+Branch: `first_update`
 
 ## Known Constraints
 
-<!-- Technical, API rate limits, data freshness requirements, cost limits -->
+- Follows `project-template` conventions exactly — see `/Users/danielbally/Git/project-template`
+- Stack is TBD; choose Python/Streamlit or React 19 + TypeScript + Vite depending on UI complexity
+- All secrets in `.env` via `python-dotenv` — never hardcoded
+- Temp outputs in `.tmp/` — never committed
 
 ## Out of Scope
 
-<!-- Explicitly what this project does NOT do -->
+- No multi-agent orchestration beyond the 3-layer pattern
+- No direct database writes outside of execution scripts
